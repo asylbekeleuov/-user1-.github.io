@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ақылды Сабақ Жоспары — ЖИ Ассистент</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #4F3CC9;
+    --primary-light: #7B68EE;
+    --primary-dark: #2D1B8E;
+    --accent: #FF6B35;
+    --bg: #F7F6FF;
+    --bg-card: #FFFFFF;
+    --text: #1A1035;
+    --text-muted: #6B6485;
+    --border: rgba(79,60,201,0.12);
+    --border-strong: rgba(79,60,201,0.25);
+    --success: #10B981;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(79,60,201,0.10);
+    --shadow-lg: 0 8px 40px rgba(79,60,201,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Onest', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, #2D1B8E 0%, #4F3CC9 50%, #7B35C9 100%);
+    padding: 3rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: rgba(255,107,53,0.1);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero-badge::before { content: '✦'; color: #FF6B35; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 44px);
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.75rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+  }
+  .form-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .form-card h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 18px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  input, select, textarea {
+    font-family: 'Onest', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79,60,201,0.12);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* GENERATE BUTTON */
+  .btn-generate {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Onest', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-generate::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s;
+  }
+  .btn-generate:hover::before { left: 100%; }
+  .btn-generate:hover { box-shadow: 0 6px 20px rgba(79,60,201,0.4); transform: translateY(-1px); }
+  .btn-generate:active { transform: translateY(0); }
+  .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-icon { font-size: 18px; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    display: none;
+    margin-bottom: 1.5rem;
+  }
+  .progress-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* RESULTS */
+  .results-wrap { display: none; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border-strong);
+    color: var(--text-muted);
+    background: var(--bg-card);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab:hover { border-color: var(--primary); color: var(--primary); }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-icon { font-size: 14px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    animation: fadeSlide 0.3s ease;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .result-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+  }
+  .btn-copy {
+    padding: 6px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Onest', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-copy:hover { border-color: var(--primary); color: var(--primary); background: rgba(79,60,201,0.05); }
+
+  .content-area {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    min-height: 60px;
+  }
+
+  /* LOADING STATE */
+  .loading-state {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 1rem 0;
+  }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  .footer span { color: var(--primary); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 1.25rem; }
+    .hero-stats { gap: 1.25rem; }
+    .result-card { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Хакатон жобасы · ЖИ ассистент</div>
+  <h1>Ақылды Сабақ Жоспары</h1>
+  <p>Пәннің ерекшелігін енгізіңіз — 5 минутта толыққанды сабақ жоспарын, дидактикалық материалдар мен презентация аласыз</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5 мин</div>
+      <div class="stat-label">Дайын болу уақыты</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Материал түрі</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">ЖИ</div>
+      <div class="stat-label">Технология</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- INPUT FORM -->
+  <div class="form-card">
+    <h2>Сабақ туралы мәліметтер</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>Пән</label>
+        <input id="subject" placeholder="Мысалы: Математика, Қазақ тілі..." />
+      </div>
+      <div class="field">
+        <label>Сынып / деңгей</label>
+        <select id="grade">
+          <option value="">Таңдаңыз</option>
+          <option>1-сынып</option><option>2-сынып</option><option>3-сынып</option>
+          <option>4-сынып</option><option>5-сынып</option><option>6-сынып</option>
+          <option>7-сынып</option><option>8-сынып</option><option>9-сынып</option>
+          <option>10-сынып</option><option>11-сынып</option>
+          <option>Жоғары оқу орны</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Сабақтың тақырыбы</label>
+        <input id="topic" placeholder="Мысалы: Квадрат теңдеулер..." />
+      </div>
+      <div class="field">
+        <label>Сабақ ұзақтығы</label>
+        <select id="duration">
+          <option>40 минут</option>
+          <option selected>45 минут</option>
+          <option>60 минут</option>
+          <option>90 минут</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Оқу бағдарламасы / қосымша нұсқаулар (міндетті емес)</label>
+        <textarea id="curriculum" placeholder="Мысалы: ҚР Мемлекеттік білім стандарты, Назарбаев Зияткерлік мектептері бағдарламасы, немесе ерекше талаптар..."></textarea>
+      </div>
+    </div>
+    <button class="btn-generate" id="genBtn" onclick="generate()">
+      <span class="btn-icon">✦</span>
+      <span id="btnText">Сабақ жоспарын жасау</span>
+    </button>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label">
+      <span id="progressLabel">Жасалуда...</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-wrap" id="resultsWrap">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('plan',this)">
+        <span class="tab-icon">📋</span> Сабақ жоспары
+      </div>
+      <div class="tab" onclick="switchTab('didactic',this)">
+        <span class="tab-icon">📝</span> Дидактикалық материал
+      </div>
+      <div class="tab" onclick="switchTab('slides',this)">
+        <span class="tab-icon">🖼</span> Презентация құрылымы
+      </div>
+    </div>
+
+    <div class="tab-panel active" id="tab-plan">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-title">📋 Сабақ жоспары <span class="result-meta" id="meta-plan"></span></div>
+          <button class="btn-copy" onclick="copyText('plan-content',this)">⧉ Көшіру</button>
+        </div>
+        <div class="content-area" id="plan-content">
+          <div class="loading-state"><div class="spinner"></div>Жасалуда...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-didactic">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-title">📝 Дидактикалық материалдар</div>
+          <button class="btn-copy" onclick="copyText('didactic-content',this)">⧉ Көшіру</button>
+        </div>
+        <div class="content-area" id="didactic-content">
+          <div class="loading-state"><div class="spinner"></div>Жасалуда...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-slides">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-title">🖼 Презентация құрылымы</div>
+          <button class="btn-copy" onclick="copyText('slides-content',this)">⧉ Көшіру</button>
+        </div>
+        <div class="content-area" id="slides-content">
+          <div class="loading-state"><div class="spinner"></div>Жасалуда...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Ақылды Сабақ Жоспары ЖИ</span> · Anthropic Claude негізінде жасалған · Хакатон 2025
+</div>
+
+<script>
+const API_URL = 'https://api.anthropic.com/v1/messages';
+const MODEL = 'claude-sonnet-4-20250514';
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.innerHTML = '✓ Көшірілді!';
+    btn.style.color = '#10B981';
+    btn.style.borderColor = '#10B981';
+    setTimeout(() => { btn.innerHTML = '⧉ Көшіру'; btn.style.color = ''; btn.style.borderColor = ''; }, 2000);
+  });
+}
+
+function setProgress(pct, label) {
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressLabel').textContent = label;
+}
+
+async function callAPI(prompt) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: MODEL,
+      max_tokens: 1500,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await res.json();
+  return data.content?.map(c => c.text || '').join('') || 'Қате орын алды.';
+}
+
+async function generate() {
+  const subject = document.getElementById('subject').value.trim();
+  const grade = document.getElementById('grade').value;
+  const topic = document.getElementById('topic').value.trim();
+  const duration = document.getElementById('duration').value;
+  const curriculum = document.getElementById('curriculum').value.trim();
+
+  if (!subject || !grade || !topic) {
+    alert('Пән, сынып және тақырыпты міндетті түрде толтырыңыз!');
+    return;
+  }
+
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true;
+  document.getElementById('btnText').textContent = 'Жасалуда...';
+
+  document.getElementById('progressWrap').style.display = 'block';
+  document.getElementById('resultsWrap').style.display = 'block';
+  document.getElementById('meta-plan').textContent = grade + ' · ' + duration;
+
+  ['plan-content', 'didactic-content', 'slides-content'].forEach(id => {
+    document.getElementById(id).innerHTML = '<div class="loading-state"><div class="spinner"></div>Жасалуда...</div>';
+  });
+
+  const ctx = `Пән: ${subject}\nСынып/деңгей: ${grade}\nТақырып: ${topic}\nСабақ ұзақтығы: ${duration}${curriculum ? '\nОқу бағдарламасы: ' + curriculum : ''}`;
+
+  const planPrompt = `Сен тәжірибелі және білікті мұғаліміссің. Төмендегі деректер бойынша қазақ тілінде толыққанды сабақ жоспарын жаз:\n\n${ctx}\n\nСабақ жоспары міндетті түрде мыналарды қамтуы тиіс:\n\n1. ЖАЛПЫ МӘЛІМЕТТЕР\n   - Сабақтың мақсаты (білімдік, дамытушылық, тәрбиелік)\n   - Күтілетін нәтижелер\n   - Қажетті құрал-жабдықтар\n\n2. САБАҚТЫҢ БАРЫСЫ\n   - Ұйымдастыру кезеңі (2-3 мин)\n   - Үй тапсырмасын тексеру (5-7 мин)\n   - Жаңа тақырыпты түсіндіру (15-20 мин)\n   - Бекіту тапсырмалары (10-12 мин)\n   - Қорытынды, бағалау (3-5 мин)\n\n3. ОҚЫТУ ӘДІСТЕРІ МЕН ТӘСІЛДЕРІ\n\n4. БАҒАЛАУ КРИТЕРИЙЛЕРІ\n\n5. ҮЙ ТАПСЫРМАСЫ\n\nНақты, практикалық, пайдалануға дайын жоспар жаз.`;
+
+  const didacticPrompt = `Сен тәжірибелі мұғаліміссің. Мына сабаққа арналған дидактикалық материалдарды қазақ тілінде жаз:\n\n${ctx}\n\nМіндетті түрде мыналарды қамт:\n\n1. ЖАТТЫҒУ ТАПСЫРМАЛАРЫ (4-5 тапсырма)\n   - Деңгейлі тапсырмалар (жеңіл → орта → күрделі)\n   - Әр тапсырманың жауабы/шешімі\n\n2. ТОПТЫҚ ЖҰМЫС ТАПСЫРМАСЫ\n   - Нақты нұсқаулар\n   - Рөлдер мен жауапкершіліктер\n\n3. ШЫҒАРМАШЫЛЫҚ ТАПСЫРМА\n   - Сыни тұрғыдан ойлауға арналған\n\n4. ТЕСТ (5 сұрақ, 4 нұсқамен)\n   - Дұрыс жауаптарды белгіле (мысалы: А жауабы дұрыс)\n\nНақты мазмұн жаз, пайдалануға дайын болсын.`;
+
+  const slidesPrompt = `Сен тәжірибелі мұғаліміссің. Мына сабаққа арналған презентацияның толық құрылымын қазақ тілінде жаз:\n\n${ctx}\n\n10-12 слайд жасап бер. Әр слайд үшін мынаны жаз:\n\nСЛАЙД [нөмір]: [Тақырыбы]\n📌 Негізгі мазмұн:\n  • [1-тармақ]\n  • [2-тармақ]\n  • [3-тармақ]\n🎨 Визуалдық ұсыныс: [суреттер, диаграммалар, кестелер туралы нұсқаулар]\n👨‍🏫 Мұғалімге ескерту: [осы слайдта не айту керек]\n\nСлайдтар: 1-Титул, 2-Мақсат, 3-5-Жаңа тақырып, 6-7-Мысалдар, 8-9-Жаттығу, 10-Бекіту, 11-Тест, 12-Қорытынды\n\nНақты мазмұн жаз, сабақта тікелей пайдалануға болатындай болсын.`;
+
+  try {
+    setProgress(10, 'Сабақ жоспары жасалуда...');
+    const plan = await callAPI(planPrompt);
+    document.getElementById('plan-content').textContent = plan;
+    setProgress(40, 'Дидактикалық материалдар жасалуда...');
+
+    const didactic = await callAPI(didacticPrompt);
+    document.getElementById('didactic-content').textContent = didactic;
+    setProgress(75, 'Презентация құрылымы жасалуда...');
+
+    const slides = await callAPI(slidesPrompt);
+    document.getElementById('slides-content').textContent = slides;
+    setProgress(100, 'Дайын!');
+
+    setTimeout(() => {
+      document.getElementById('progressWrap').style.display = 'none';
+    }, 1500);
+  } catch (e) {
+    ['plan-content', 'didactic-content', 'slides-content'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el.querySelector('.loading-state')) el.textContent = 'Қате орын алды. Қайталап көріңіз.';
+    });
+    setProgress(0, 'Қате орын алды');
+  }
+
+  btn.disabled = false;
+  document.getElementById('btnText').textContent = 'Қайта жасау';
+}
+</script>
+</body>
+</html>
